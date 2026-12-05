@@ -436,6 +436,12 @@ class SettingsWindow(QWidget):
         w = self._window
         self._check(
             v,
+            "settings_random_meow",
+            w.cfg_random_meow,
+            lambda on: (w.set_random_meow(on), self._write_state()),
+        )
+        self._check(
+            v,
             "settings_cursor_hijack",
             w.cfg_cursor_hijack,
             lambda on: (w.set_cursor_hijack(on), self._write_state()),

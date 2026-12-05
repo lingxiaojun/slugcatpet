@@ -195,6 +195,7 @@ class PetWindow(EffectsMixin, ItemHost, QWidget):
         self._frame_no = 0
         self._fx_active = False
         self.follow_cursor = True
+        self.cfg_random_meow = bool(self._params.get("random_meow", False))
         self.cfg_cursor_hijack = bool(self._params.get("cursor_hijack", True))
         self.cfg_cursor_shape = bool(self._params.get("cursor_shape", True))
         self.cfg_freeze_hide_ui = bool(self._params.get("freeze_hide_ui", True))
@@ -671,6 +672,9 @@ class PetWindow(EffectsMixin, ItemHost, QWidget):
     def set_power_save(self, on):
         self.cfg_power_save = self._params["power_save"] = bool(on)
         self._restart_timer()
+
+    def set_random_meow(self, on):
+        self.cfg_random_meow = self._params["random_meow"] = bool(on)
 
     def set_cursor_hijack(self, on):
         self.cfg_cursor_hijack = self._params["cursor_hijack"] = bool(on)
@@ -1506,8 +1510,12 @@ class PetWindow(EffectsMixin, ItemHost, QWidget):
             for pet in self.pets:
                 if getattr(pet, "controlled", False):
                     continue
+                was_sleeping = bool(pet.body.sleeping)
                 if pet.behavior is not None and pet.behavior.on_press(pos):
                     grabbed = True
+                    meow = getattr(self, "_meow", None)
+                    if meow is not None:
+                        meow.on_grab(pet, was_sleeping)
                     break
             if not grabbed:
                 self._begin_item_drag(pos)
