@@ -515,6 +515,7 @@ class SettingsWindow(QWidget):
         dial = getattr(w, "_rain_dial", None)
         if dial is not None:
             self._dial_chk = self._check(v, "settings_show_dial", dial.wanted, dial.set_wanted)
+            self._check(v, "settings_lock_dial", dial.locked, dial.set_locked)
 
     @staticmethod
     def _on_autostart(chk, on):
