@@ -436,6 +436,12 @@ class SettingsWindow(QWidget):
         w = self._window
         self._check(
             v,
+            "settings_random_meow",
+            w.cfg_random_meow,
+            lambda on: (w.set_random_meow(on), self._write_state()),
+        )
+        self._check(
+            v,
             "settings_cursor_hijack",
             w.cfg_cursor_hijack,
             lambda on: (w.set_cursor_hijack(on), self._write_state()),
@@ -509,6 +515,7 @@ class SettingsWindow(QWidget):
         dial = getattr(w, "_rain_dial", None)
         if dial is not None:
             self._dial_chk = self._check(v, "settings_show_dial", dial.wanted, dial.set_wanted)
+            self._check(v, "settings_lock_dial", dial.locked, dial.set_locked)
 
     @staticmethod
     def _on_autostart(chk, on):

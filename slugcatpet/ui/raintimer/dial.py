@@ -139,6 +139,20 @@ class RainDial(QWidget):
         for fn in list(self.on_wanted):
             fn(on)
 
+    @property
+    def locked(self) -> bool:
+        """用户锁住了表盘位置，左键拖动不再移动它。"""
+        return bool(self._cfg.get("dial_locked", False))
+
+    def set_locked(self, on):
+        on = bool(on)
+        if on == self.locked:
+            return
+        self._cfg["dial_locked"] = on
+        if on:  # 锁定瞬间取消可能已经开始的一次拖动
+            self._press = None
+            self._dragging = False
+
     def pop(self, ms=POP_MS, event=None):
         """弹出一会；全屏时也盖在上面，定格时不弹。"""
         ctx = self._context()
@@ -375,6 +389,8 @@ class RainDial(QWidget):
         if not self._dragging and delta.manhattanLength() > DRAG_THRESH:
             self._dragging = True
             self._tip.hide()
+        if self.locked:  # 锁定后仍然区分“点击”和“拖动”，但绝不移动表盘
+            return
         if self._dragging:
             self.move(origin + delta)
 
