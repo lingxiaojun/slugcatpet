@@ -16,6 +16,7 @@ from PySide6.QtCore import QObject, QTimer
 from ..audio import sfx
 from ..core.units import TICK_RATE
 from .assets import import_meow_sounds, meow_sounds_dir
+from .auto import AutoMeow
 from .voice import SOUNDS, choose
 
 LONG_S = 0.14
@@ -90,9 +91,11 @@ class MeowService(QObject):
             sfx.warmup()
         self._pending = None  # [猫, 按着吗(), 按下时刻；冷却中为 None]
         self._last = -1e9
+        self._last_meow_at = -1e9  # 最近一声喵（手动或自动），自动喵用来避开手动
         self._timer = QTimer(self)
         self._timer.setInterval(POLL_MS)
         self._timer.timeout.connect(self._poll)
+        self.auto = AutoMeow(self)
 
     @property
     def volume(self) -> float:
@@ -121,6 +124,10 @@ class MeowService(QObject):
         if self._pending is not None:
             self._timer.start()
 
+    def on_grab(self, pet, was_sleeping: bool) -> None:
+        """鼠标抓起/点击猫时通知自动喵：每次抓都叫，醒着短喵，睡着长喵。"""
+        self.auto.on_grab(pet, was_sleeping)
+
     def _drop(self):
         self._pending = None
         self._timer.stop()
@@ -146,10 +153,11 @@ class MeowService(QObject):
                 self.meow(pet, short=True)
             self._drop()
 
-    def meow(self, pet, short: bool) -> None:
+    def meow(self, pet, short: bool, *, drain_air: bool = True) -> None:
         b = pet.body
         if b.dead:
             return
+        self._last_meow_at = time.monotonic()
         rng = self._rng
         spear = pet.cat.key == "spearmaster"
         if self.has_sounds and not self._muted():
@@ -160,7 +168,7 @@ class MeowService(QObject):
         if spear:
             fx.wiggle(pet)
         pet.meow_fx = fx
-        if not b.aquatic:
+        if drain_air and not b.aquatic:
             b.air_in_lungs -= LUNG_COST * (1 if short else 2)
         if b.submerged and b.bubble_cb is not None:
             segs = pet.tail.segs

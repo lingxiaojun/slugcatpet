@@ -135,6 +135,10 @@ class RainCard(QWidget):
         chk.setChecked(self._dial.wanted)
         chk.toggled.connect(self._dial.set_wanted)
         lay.addWidget(chk)
+        lock = QCheckBox(t("rt_lock_dial"))
+        lock.setChecked(self._dial.locked)
+        lock.toggled.connect(self._dial.set_locked)
+        lay.addWidget(lock)
         self._place()
 
     def _build_idle(self, lay):

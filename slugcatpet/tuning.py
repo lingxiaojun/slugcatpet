@@ -235,6 +235,7 @@ BOND_NEAR_GAIN = 0.001  # 在一起时每次结算变化这么多（再乘 BOND_
 BOND_REST_MULT = 3.0  # 两只都趴着、睡着时变好的倍数
 BOND_RELAX = 0.002  # 每次结算往初始关系回这么多比例
 BOND_NEAR_BASE = 0.5  # 双方亲和平均为 0 时在一起的变化倍数；平均到 -0.5 以下就越待越疏远
+BOND_MEOW_GAIN = 0.01  # 两只猫面对面互相喵一次涨的好感
 FLOOR_SAME_DY = 40.0  # 两只猫臀部高度相差这么多以内算在同一层地面
 BOND_SHOVE = -0.15  # 被顶下杆尖
 BOND_SLAM = -0.15  # 被重压撞晕

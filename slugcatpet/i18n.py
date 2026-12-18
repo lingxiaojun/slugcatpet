@@ -283,6 +283,7 @@ _STR = {
     "settings_perf_section": {"zh": "性能", "en": "Performance"},
     "settings_sys_section": {"zh": "系统", "en": "System"},
     "refresh_top": {"zh": "重新置顶", "en": "Bring to front"},
+    "settings_random_meow": {"zh": "猫会随机喵喵叫", "en": "Cats meow on their own"},
     "settings_cursor_hijack": {"zh": "猫可以抢光标", "en": "Cats can grab the cursor"},
     "settings_cursor_shape": {"zh": "光标被抢时换成忙碌样式", "en": "Busy cursor while grabbed"},
     "settings_friendly_fire": {
@@ -441,6 +442,7 @@ _STR = {
     },
     "btn_rain_cycle": {"zh": "雨循环", "en": "Rain cycle"},
     "settings_show_dial": {"zh": "显示雨循环表盘", "en": "Show rain cycle dial"},
+    "settings_lock_dial": {"zh": "锁定表盘", "en": "Lock dial position"},
     "rt_start": {"zh": "单击开始 · {t}", "en": "Click to start · {t}"},
     "rt_min": {"zh": "{m} 分钟", "en": "{m} min"},
     "rt_hour": {"zh": "{h} 小时", "en": "{h} h"},
@@ -455,6 +457,7 @@ _STR = {
     "rt_after_clear": {"zh": "放晴", "en": "Clear up"},
     "rt_after_loop": {"zh": "再来一轮", "en": "Another round"},
     "rt_show_dial": {"zh": "显示表盘", "en": "Show dial"},
+    "rt_lock_dial": {"zh": "锁定表盘", "en": "Lock dial"},
     "rt_head_dry": {"zh": "距下雨 {left} · {at}", "en": "Rain in {left} · {at}"},
     "rt_head_rain": {"zh": "雨停还有 {left}", "en": "Rain stops in {left}"},
     "rt_head_forever": {"zh": "雨一直在下 · 已下 {el}", "en": "Raining · {el} so far"},
